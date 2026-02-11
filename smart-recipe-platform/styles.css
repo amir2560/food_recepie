@@ -1,24 +1,34 @@
 /* ===== DESIGN TOKENS ===== */
 :root {
-    /* Colors — Veg Dark Mode */
-    --bg-primary: #080f0a;
-    --bg-secondary: #0f1a12;
-    --bg-card: rgba(255, 255, 255, 0.04);
-    --bg-card-hover: rgba(255, 255, 255, 0.07);
-    --bg-glass: rgba(255, 255, 255, 0.06);
-    --bg-glass-strong: rgba(255, 255, 255, 0.10);
+    /* Colors — Veg Dark Mode (3D Theme) */
+    --bg-primary: #050a06;
+    --bg-secondary: #0a140d;
+    --bg-card: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+    --bg-card-hover: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    --bg-glass: rgba(255, 255, 255, 0.08);
+    --bg-glass-strong: rgba(255, 255, 255, 0.12);
 
-    --text-primary: #eef5f0;
-    --text-secondary: #9cb8a4;
-    --text-muted: #5e7a65;
+    --text-primary: #f0fdf4;
+    --text-secondary: #bbf7d0;
+    --text-muted: #86efac;
 
-    --accent-primary: #22c55e;
-    --accent-secondary: #10b981;
-    --accent-gradient: linear-gradient(135deg, #22c55e, #10b981, #84cc16);
-    --accent-glow: rgba(34, 197, 94, 0.3);
+    --accent-primary: #4ade80;
+    --accent-secondary: #22c55e;
+    --accent-gradient: linear-gradient(135deg, #4ade80 0%, #22c55e 50%, #16a34a 100%);
+    --accent-glow: rgba(74, 222, 128, 0.4);
 
-    --border-color: rgba(255, 255, 255, 0.06);
-    --border-hover: rgba(255, 255, 255, 0.14);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.25);
+
+    /* 3D Effects */
+    --shadow-3d:
+        0 4px 6px -1px rgba(0, 0, 0, 0.5),
+        0 2px 4px -1px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    --shadow-3d-hover:
+        0 20px 25px -5px rgba(0, 0, 0, 0.6),
+        0 10px 10px -5px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
 
     --success: #34d399;
     --warning: #fbbf24;
@@ -35,8 +45,8 @@
     /* Radius */
     --radius-sm: 8px;
     --radius-md: 12px;
-    --radius-lg: 20px;
-    --radius-xl: 28px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
     --radius-full: 9999px;
 
     /* Shadows */
@@ -54,29 +64,33 @@
 }
 
 /* ===== NON-VEG THEME ===== */
+/* ===== NON-VEG THEME ===== */
 body.nonveg-mode {
-    --bg-primary: #0f0808;
-    --bg-secondary: #1a0f0f;
-    --bg-card: rgba(255, 255, 255, 0.04);
-    --bg-card-hover: rgba(255, 255, 255, 0.07);
-    --bg-glass: rgba(255, 255, 255, 0.06);
-    --bg-glass-strong: rgba(255, 255, 255, 0.10);
+    --bg-primary: #0c0505;
+    --bg-secondary: #160a0a;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-card-hover: rgba(255, 255, 255, 0.06);
+    --bg-glass: rgba(255, 255, 255, 0.05);
+    --bg-glass-strong: rgba(255, 255, 255, 0.09);
 
-    --text-primary: #f5eeee;
-    --text-secondary: #b89c9c;
-    --text-muted: #7a5e5e;
+    --text-primary: #fff0f0;
+    --text-secondary: #e2baba;
+    --text-muted: #9c7a7a;
 
-    --accent-primary: #ef4444;
-    --accent-secondary: #f97316;
-    --accent-gradient: linear-gradient(135deg, #ef4444, #f97316, #eab308);
-    --accent-glow: rgba(239, 68, 68, 0.3);
+    --accent-primary: #f87171;
+    --accent-secondary: #dc2626;
+    --accent-gradient: linear-gradient(135deg, #ef4444, #b91c1c);
+    --accent-glow: rgba(239, 68, 68, 0.4);
 
-    --border-color: rgba(255, 255, 255, 0.06);
-    --border-hover: rgba(255, 255, 255, 0.14);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.2);
 
-    --success: #34d399;
-    --warning: #fbbf24;
-    --danger: #f43f5e;
+    /* Reset 3D effects for clearer, sleeker non-veg look */
+    --shadow-3d: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+    --shadow-3d-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+
+    --radius-lg: 16px;
+    /* slightly sharper for non-veg */
 }
 
 /* ===== MODE TOGGLE SWITCH ===== */
@@ -826,12 +840,18 @@ input {
     cursor: pointer;
     transition: all var(--transition-base);
     animation: fadeInUp 0.6s var(--ease-out) both;
+    position: relative;
+    box-shadow: var(--shadow-3d);
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    /* Hardware accel */
 }
 
 .recipe-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-8px) scale(1.02);
     border-color: var(--border-hover);
-    box-shadow: var(--shadow-lg), 0 0 40px rgba(34, 197, 94, 0.08);
+    box-shadow: var(--shadow-3d-hover), 0 0 30px var(--accent-glow);
+    z-index: 5;
 }
 
 .recipe-card-image {
@@ -925,6 +945,7 @@ input {
     line-height: 1.6;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }

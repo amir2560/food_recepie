@@ -374,6 +374,92 @@ const recipesVeg = [
             "Serve topped with crispy sage, toasted walnuts, and extra Parmesan."
         ],
         nutrition: { calories: 440, protein: "14g", carbs: "52g", fat: "20g" }
+    },
+    {
+        id: 'v13',
+        title: "Paneer Butter Masala",
+        description: "Cubes of soft paneer simmered in a rich, creamy, and mildly spiced tomato-cashew gravy.",
+        image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600&h=400&fit=crop",
+        time: 40,
+        servings: 4,
+        difficulty: "medium",
+        tags: ["vegetarian", "gluten-free", "indian"],
+        ingredients: [
+            "250g paneer, cubed",
+            "3 large tomatoes",
+            "2 onions",
+            "1/2 cup cashew nuts",
+            "2 tbsp butter + 1 tbsp oil",
+            "1 tsp ginger-garlic paste",
+            "1/2 cup fresh cream",
+            "1 tsp garam masala",
+            "1 tsp red chili powder",
+            "Kasuri methi (dried fenugreek leaves)"
+        ],
+        instructions: [
+            "Sauté onions, tomatoes, cashews, ginger, and garlic until soft. Cool and blend into a smooth paste.",
+            "Heat butter and oil in a pan. Add the paste and cook until oil separates.",
+            "Add chili powder, salt, and water to adjust consistency. Simmer for 5 minutes.",
+            "Add paneer cubes and cream. Simmer for 2 minutes.",
+            "Sprinkle garam masala and crushed kasuri methi. Serve with naan or rice."
+        ],
+        nutrition: { calories: 480, protein: "14g", carbs: "18g", fat: "38g" }
+    },
+    {
+        id: 'v14',
+        title: "Chana Masala",
+        description: "A classic North Indian chickpea curry cooked with onions, tomatoes, and a blend of aromatic spices.",
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=400&fit=crop",
+        time: 35,
+        servings: 4,
+        difficulty: "easy",
+        tags: ["vegan", "vegetarian", "gluten-free", "high-protein", "indian"],
+        ingredients: [
+            "2 cans (15 oz each) chickpeas, rinsed",
+            "2 onions, finely chopped",
+            "2 tomatoes, pureed",
+            "1 tbsp ginger-garlic paste",
+            "2 tsp chana masala powder",
+            "1 tsp cumin lemon juice",
+            "Fresh cilantro"
+        ],
+        instructions: [
+            "Heat oil in a heavy pot. Add cumin seeds and onions. Sauté until golden brown.",
+            "Add ginger-garlic paste and cook for 1 minute.",
+            "Add tomato puree, chana masala, turmeric, and chili powder. Cook until oil separates.",
+            "Add chickpeas and 1 cup water. Simmer covered for 15-20 minutes.",
+            "Mash a few chickpeas to thicken gravy. Finish with lemon juice and cilantro."
+        ],
+        nutrition: { calories: 320, protein: "14g", carbs: "45g", fat: "8g" }
+    },
+    {
+        id: 'v15',
+        title: "Vegetable Hakka Noodles",
+        description: "Indo-Chinese style stir-fried noodles tossed with crunchy vegetables and soy sauce.",
+        image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600&h=400&fit=crop",
+        time: 20,
+        servings: 3,
+        difficulty: "easy",
+        tags: ["vegetarian", "vegan", "chinese"],
+        ingredients: [
+            "1 pack noodles, boiled",
+            "1 cup cabbage, shredded",
+            "1 carrot, julienned",
+            "1 bell pepper, sliced",
+            "2 tbsp soy sauce",
+            "1 tbsp chili sauce",
+            "1 tsp vinegar",
+            "1 tbsp oil",
+            "Garlic, minced"
+        ],
+        instructions: [
+            "Heat oil in a wok on high heat. Add garlic and flash fry for 10 seconds.",
+            "Add all vegetables and stir-fry for 2 minutes (keep them crunchy!).",
+            "Toss in boiled noodles, soy sauce, chili sauce, vinegar, salt, and pepper.",
+            "Mix well using tongs on high heat for another minute.",
+            "Serve hot garnished with spring onion greens."
+        ],
+        nutrition: { calories: 380, protein: "8g", carbs: "65g", fat: "10g" }
     }
 ];
 
@@ -435,35 +521,7 @@ const recipesNonVeg = [
         ],
         nutrition: { calories: 340, protein: "34g", carbs: "2g", fat: "22g" }
     },
-    {
-        id: 'n3',
-        title: "Classic Beef Burger",
-        description: "Juicy, flame-grilled beef patty served on a brioche bun with cheddar, fresh veggies, and secret house sauce.",
-        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop",
-        time: 25,
-        servings: 2,
-        difficulty: "easy",
-        tags: ["non-veg", "high-protein"],
-        ingredients: [
-            "1 lb ground beef (80/20 blend)",
-            "2 brioche buns",
-            "2 slices sharp cheddar cheese",
-            "1 tomato, sliced",
-            " lettuce leaves",
-            "½ red onion, sliced",
-            "Pickles",
-            "Salt and pepper",
-            "2 tbsp mayo + 1 tsp ketchup + 1 tsp relish (secret sauce)"
-        ],
-        instructions: [
-            "Form beef into two patties. Press a dimple in the center of each to prevent shrinking. Season largely with salt and pepper.",
-            "Cook patties in a hot cast-iron skillet or grill for 4 minutes per side for medium.",
-            "Top with cheese in the last minute of cooking and cover to melt.",
-            "Toast the buns. Spread sauce on both sides.",
-            "Assemble burgers with lettuce, tomato, patty, onion, and pickles. Serve immediately."
-        ],
-        nutrition: { calories: 650, protein: "38g", carbs: "35g", fat: "40g" }
-    },
+
     {
         id: 'n4',
         title: "Chicken Caesar Salad",
@@ -491,34 +549,7 @@ const recipesNonVeg = [
         ],
         nutrition: { calories: 420, protein: "45g", carbs: "12g", fat: "20g" }
     },
-    {
-        id: 'n5',
-        title: "Spicy Beef Tacos",
-        description: "Street-style soft tacos filled with seasoned ground beef, fresh pico de gallo, cheese, and spicy salsa.",
-        image: "https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=600&h=400&fit=crop",
-        time: 20,
-        servings: 3,
-        difficulty: "easy",
-        tags: ["non-veg", "spicy"],
-        ingredients: [
-            "1 lb ground beef",
-            "1 packet taco seasoning (or homemade blend)",
-            "8 small corn tortillas",
-            "1 cup shredded Mexican blend cheese",
-            "1 cup pico de gallo",
-            "sour cream",
-            "hot sauce",
-            "lime wedges"
-        ],
-        instructions: [
-            "Brown ground beef in a skillet over medium-high heat. Drain excess fat.",
-            "Add taco seasoning and a splash of water. Simmer for 3-4 minutes until thickened.",
-            "Warm tortillas in a dry pan until pliable and slightly charred.",
-            "Spoon beef mixture onto tortillas. Top with cheese, pico de gallo, and sour cream.",
-            "Serve with hot sauce and lime wedges."
-        ],
-        nutrition: { calories: 480, protein: "25g", carbs: "30g", fat: "28g" }
-    },
+
     {
         id: 'n6',
         title: "Honey Garlic Shrimp Stir-Fry",
@@ -548,37 +579,7 @@ const recipesNonVeg = [
         ],
         nutrition: { calories: 380, protein: "32g", carbs: "35g", fat: "10g" }
     },
-    {
-        id: 'n7',
-        title: "Slow-Cooked Beef Stew",
-        description: "Hearty and comforting stew with tender chunks of beef, potatoes, and carrots in a rich savory broth.",
-        image: "https://images.unsplash.com/photo-1534939561126-855f8665ed32?w=600&h=400&fit=crop",
-        time: 180,
-        servings: 6,
-        difficulty: "medium",
-        tags: ["non-veg", "gluten-free"],
-        ingredients: [
-            "2 lbs beef chuck roast, cubed",
-            "4 cups beef broth",
-            "3 large potatoes, chopped",
-            "3 carrots, sliced",
-            "1 onion, chopped",
-            "2 tbsp tomato paste",
-            "1 tbsp Worcestershire sauce",
-            "1 tsp thyme",
-            "1 tsp rosemary",
-            "2 tbsp flour (optional, for thickening)"
-        ],
-        instructions: [
-            "Season beef cubes with salt and pepper. Sear in a large pot until browned on all sides.",
-            "Add onions and tomato paste. Cook for 2 minutes.",
-            "Pour in beef broth and Worcestershire sauce. Scrape up browned bits from bottom.",
-            "Add herbs, cover, and simmer on low for 2 hours.",
-            "Add potatoes and carrots. Simmer for another 45-60 minutes until beef falls apart and veggies are tender.",
-            "Adjust seasoning and serve hot with crusty bread."
-        ],
-        nutrition: { calories: 450, protein: "35g", carbs: "28g", fat: "20g" }
-    },
+
     {
         id: 'n8',
         title: "Chicken Alfredo Pasta",
@@ -663,6 +664,93 @@ const recipesNonVeg = [
             "Drizzle with spicy mayo and sprinkle with sesame seeds and green onions."
         ],
         nutrition: { calories: 480, protein: "36g", carbs: "50g", fat: "18g" }
+    },
+    {
+        id: 'n11',
+        title: "Chicken Tikka Masala",
+        description: "Roasted marinated chicken chunks (chicken tikka) in a spiced curry sauce. The sauce is usually creamy and orange-coloured.",
+        image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&h=400&fit=crop",
+        time: 50,
+        servings: 4,
+        difficulty: "medium",
+        tags: ["non-veg", "gluten-free", "indian"],
+        ingredients: [
+            "500g chicken breast, cubed",
+            "1 cup plain yogurt",
+            "2 tbsp lemon juice",
+            "2 tsp cumin, 2 tsp cinnamon",
+            "2 tsp cayenne pepper",
+            "2 tsp black pepper",
+            "1 tbsp minced ginger",
+            "1 can (14 oz) tomato sauce",
+            "1 cup heavy cream",
+            "1 bunch fresh cilantro"
+        ],
+        instructions: [
+            "Marinate chicken in yogurt, lemon juice, and spices for at least 1 hour.",
+            "Grill or bake chicken until cooked through.",
+            "Simmer tomato sauce with remaining spices. Stir in cream.",
+            "Add cooked chicken and simmer for 10 minutes.",
+            "Garnish with cilantro and serve with rice or naan."
+        ],
+        nutrition: { calories: 550, protein: "30g", carbs: "12g", fat: "38g" }
+    },
+    {
+        id: 'n12',
+        title: "Kung Pao Chicken",
+        description: "A spicy, stir-fried Chinese dish made with cubes of chicken, peanuts, vegetables, and chili peppers.",
+        image: "https://images.unsplash.com/photo-1525755617786-ccf8956920ef?w=600&h=400&fit=crop",
+        time: 25,
+        servings: 3,
+        difficulty: "medium",
+        tags: ["non-veg", "chinese"],
+        ingredients: [
+            "1 lb chicken breast, cubed",
+            "1/2 cup peanuts",
+            "2 tbsp soy sauce",
+            "2 tbsp rice vinegar",
+            "1 tbsp sugar",
+            "1 tsp cornstarch",
+            "6-8 dried red chilies",
+            "2 green onions, chopped"
+        ],
+        instructions: [
+            "Marinate chicken in soy sauce and cornstarch for 10 minutes.",
+            "Heat oil in a wok. Fry peanuts and chilies until fragrant. Remove.",
+            "Stir-fry chicken until golden.",
+            "Add sauce mix (soy sauce, vinegar, sugar). Cook until thickened.",
+            "Toss peanuts and chilies back in. Serve with steamed rice."
+        ],
+        nutrition: { calories: 420, protein: "28g", carbs: "15g", fat: "24g" }
+    },
+    {
+        id: 'n13',
+        title: "Chilli Chicken",
+        description: "A popular Indo-Chinese dish of crispy chicken chunks tossed in a spicy, sweet and sour chilli sauce.",
+        image: "https://images.unsplash.com/photo-1617692855027-33b14f061079?w=600&h=400&fit=crop",
+        time: 35,
+        servings: 4,
+        difficulty: "medium",
+        tags: ["non-veg", "chinese", "spicy"],
+        ingredients: [
+            "500g chicken thighs, cut into bite size pieces",
+            "2 tbsp soy sauce",
+            "1 egg",
+            "3 tbsp corn flour",
+            "1 tbsp ginger garlic paste",
+            "1 bell pepper, cubed",
+            "1 onion, cubed",
+            "2 tbsp chili sauce",
+            "Spring onions"
+        ],
+        instructions: [
+            "Mix chicken, soy sauce, egg, flour, salt, and pepper. Deep fry until golden and crispy.",
+            "Heat oil in a wok. Fry ginger, garlic, and green chilies.",
+            "Add onions and peppers. Stir fry on high heat.",
+            "Add chili sauce, soy sauce, vinegar, and ketchup.",
+            "Toss in fried chicken. Garnish with spring onions."
+        ],
+        nutrition: { calories: 450, protein: "25g", carbs: "30g", fat: "22g" }
     }
 ];
 
@@ -731,6 +819,8 @@ const modeConfig = {
         copy: "&copy; 2026 FlavorForge. Made with 🌱 and good taste.",
         filters: [
             { id: 'all', label: 'All', icon: '🍽️' },
+            { id: 'indian', label: 'Indian', icon: '🍛' },
+            { id: 'chinese', label: 'Chinese', icon: '🥢' },
             { id: 'vegan', label: 'Vegan', icon: '🌱' },
             { id: 'vegetarian', label: 'Vegetarian', icon: '🥬' },
             { id: 'gluten-free', label: 'Gluten-Free', icon: '🌾' },
@@ -770,6 +860,8 @@ const modeConfig = {
         copy: "&copy; 2026 FlavorForge. Made with 🔥 and bold flavors.",
         filters: [
             { id: 'all', label: 'All', icon: '🍽️' },
+            { id: 'indian', label: 'Indian', icon: '🍛' },
+            { id: 'chinese', label: 'Chinese', icon: '🥢' },
             { id: 'high-protein', label: 'High-Protein', icon: '💪' },
             { id: 'non-veg', label: 'Meat Lovers', icon: '🍖' },
             { id: 'pescatarian', label: 'Seafood', icon: '🐟' },
@@ -779,11 +871,12 @@ const modeConfig = {
         ],
         suggestions: [
             { id: 'chicken', label: '🍗 Chicken' },
-            { id: 'beef', label: '🥩 Beef' },
             { id: 'shrimp', label: '🍤 Shrimp' },
             { id: 'bacon', label: '🥓 Bacon' },
             { id: 'salmon', label: '🐟 Salmon' },
-            { id: 'pork', label: '🍖 Pork' }
+            { id: 'pork', label: '🍖 Pork' },
+            { id: 'paneer', label: '🧀 Paneer' },
+            { id: 'rice', label: '🍚 Rice' }
         ],
         features: [
             { icon: '🧠', title: 'Smart Matching', desc: 'Enter your ingredients and instantly discover hearty recipes you can make right now.', color: '#ef4444' },
