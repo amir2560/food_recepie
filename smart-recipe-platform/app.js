@@ -1357,3 +1357,176 @@ function initScrollAnimations() {
 
     document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
 }
+
+// ===== TRANSLATION DATA =====
+const translations = {
+    en: {
+        heroBadge: "🌱 Plant-Powered Recipe Discovery",
+        heroBadgeNonVeg: "🔥 Flame-Grilled Recipe Discovery",
+        heroTitle: "Eat Green,<br>",
+        heroTitleAccent: "Live Fresh",
+        heroTitleNonVeg: "Savor the<br>",
+        heroTitleAccentNonVeg: "Authentic Taste",
+        heroSubtitle: "Discover vibrant vegetarian & vegan recipes made from what's in your kitchen.",
+        heroSubtitleNonVeg: "Discover hearty meat-based recipes, classic comfort foods, and high-protein meals.",
+        btnFind: "Find Recipes",
+        btnBrowse: "Browse All",
+        statsRecipes: "Recipes",
+        statsCuisines: "Cuisines",
+        lblScroll: "Scroll to explore",
+        navRecipes: "Recipes",
+        navSearch: "Smart Search",
+        navFeatures: "Features",
+        navSearchBtn: "Search",
+        filters: {
+            all: "All",
+            indian: "Indian",
+            chinese: "Chinese",
+            vegan: "Vegan",
+            vegetarian: "Vegetarian",
+            glutenfree: "Gluten-Free",
+            keto: "Keto",
+            lowcarb: "Low-Carb",
+            highprotein: "High-Protein",
+            nonveg: "Meat Lovers",
+            pescatarian: "Seafood",
+            spicy: "Spicy"
+        }
+    },
+    hi: {
+        heroBadge: "🌱 पौधों पर आधारित रेसिपी खोज",
+        heroBadgeNonVeg: "🔥 ग्रिल्ड रेसिपी खोज",
+        heroTitle: "हरा खाओ,<br>",
+        heroTitleAccent: "ताज़ा जियो",
+        heroTitleNonVeg: "स्वाद लो<br>",
+        heroTitleAccentNonVeg: "असली ज़ायके का",
+        heroSubtitle: "अपनी रसोई में मौजूद सामग्री से जीवंत शाकाहारी और वेगन रेसिपी खोजें।",
+        heroSubtitleNonVeg: "दिलकश मांसाहारी रेसिपी, क्लासिक भोजन और उच्च-प्रोटीन भोजन खोजें।",
+        btnFind: "रेसिपी खोजें",
+        btnBrowse: "सभी देखें",
+        statsRecipes: "रेसिपी",
+        statsCuisines: "व्यंजन",
+        lblScroll: "एक्सप्लोर करने के लिए स्क्रॉल करें",
+        navRecipes: "रेसिपी",
+        navSearch: "स्मार्ट सर्च",
+        navFeatures: "विशेषताएं",
+        navSearchBtn: "खोजें",
+        filters: {
+            all: "सभी",
+            indian: "भारतीय",
+            chinese: "चीनी",
+            vegan: "वेगन",
+            vegetarian: "शाकाहारी",
+            glutenfree: "ग्लूटेन-फ्री",
+            keto: "कीटो",
+            lowcarb: "लो-कार्ब",
+            highprotein: "हाई-प्रोटीन",
+            nonveg: "मांसाहारी",
+            pescatarian: "सीफूड",
+            spicy: "तीखा"
+        }
+    }
+};
+
+let currentLang = 'en';
+
+// ===== THEME & LANGUAGE ELEMENTS =====
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('.theme-icon');
+const langToggle = document.getElementById('langToggle');
+const langText = langToggle.querySelector('.lang-text');
+
+// ===== THEME LOGIC =====
+function initTheme() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    if (savedTheme === 'light') {
+        document.body.classList.add('light-mode');
+        themeIcon.textContent = '🌙';
+    } else {
+        themeIcon.textContent = '☀️';
+    }
+}
+
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    const isLight = document.body.classList.contains('light-mode');
+    themeIcon.textContent = isLight ? '🌙' : '☀️';
+    localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+// ===== LANGUAGE LOGIC =====
+function setLanguage(lang) {
+    currentLang = lang;
+    langText.textContent = lang === 'en' ? 'HI' : 'EN'; // Show opposite to toggle
+
+    const t = translations[lang];
+    const isVeg = currentMode === 'veg';
+
+    // Static Elements
+    document.querySelector('a[href="#recipes"]').textContent = t.navRecipes;
+    document.querySelector('a[href="#search"]').textContent = t.navSearch;
+    document.querySelector('a[href="#features"]').textContent = t.navFeatures;
+    document.getElementById('navSearchBtn').lastChild.textContent = t.navSearchBtn;
+
+    document.querySelector('.hero-stat:nth-child(1) .hero-stat-label').textContent = t.statsRecipes;
+    document.querySelector('.hero-stat:nth-child(3) .hero-stat-label').textContent = t.statsCuisines;
+    document.querySelector('.hero-scroll-indicator span').textContent = t.lblScroll;
+
+    // Dynamic Mode-based Text
+    heroBadge.textContent = isVeg ? t.heroBadge : t.heroBadgeNonVeg;
+    heroTitle.innerHTML = `${isVeg ? t.heroTitle : t.heroTitleNonVeg}<span class="hero-title-accent" id="heroTitleAccent">${isVeg ? t.heroTitleAccent : t.heroTitleAccentNonVeg}</span>`;
+    heroSubtitle.textContent = isVeg ? t.heroSubtitle : t.heroSubtitleNonVeg;
+
+    // Buttons
+    document.querySelector('.btn-primary').lastChild.textContent = t.btnFind;
+    document.querySelector('.btn-ghost').textContent = t.btnBrowse;
+
+    // Filters (Update Labels)
+    const filterMap = {
+        'all': t.filters.all,
+        'indian': t.filters.indian,
+        'chinese': t.filters.chinese,
+        'vegan': t.filters.vegan,
+        'vegetarian': t.filters.vegetarian,
+        'gluten-free': t.filters.glutenfree,
+        'keto': t.filters.keto,
+        'low-carb': t.filters.lowcarb,
+        'high-protein': t.filters.highprotein,
+        'non-veg': t.filters.nonveg,
+        'pescatarian': t.filters.pescatarian,
+        'spicy': t.filters.spicy
+    };
+
+    document.querySelectorAll('.filter-pill').forEach(pill => {
+        const id = pill.dataset.filter;
+        // Find matching key in filterMap (handle hyphenated vs non)
+        if (filterMap[id]) {
+            pill.childNodes[2].textContent = " " + filterMap[id];
+        }
+    });
+
+    // Update Features Titles
+    const featureTitles = lang === 'en' ?
+        (isVeg ? modeConfig.veg.features : modeConfig.nonveg.features).map(f => f.title) :
+        ['स्मार्ट मैचिंग', isVeg ? 'आहार फ़िल्टर' : 'प्रोटीन पावर', 'पोषण जानकारी', isVeg ? 'स्टेप-बाय-स्टेप' : 'शेफ मोड'];
+
+    const featureCards = document.querySelectorAll('.feature-card h3');
+    featureCards.forEach((el, idx) => {
+        if (featureTitles[idx]) el.textContent = featureTitles[idx];
+    });
+}
+
+langToggle.addEventListener('click', () => {
+    const newLang = currentLang === 'en' ? 'hi' : 'en';
+    setLanguage(newLang);
+});
+
+// Update initMode to respect language
+const originalInitMode = initMode;
+initMode = function (mode) {
+    originalInitMode(mode);
+    setLanguage(currentLang);
+};
+
+// ===== INITIALIZATION =====
+initTheme();
