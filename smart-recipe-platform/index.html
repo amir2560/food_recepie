@@ -228,6 +228,42 @@
         </div>
     </footer>
 
+    <!-- ===== AI CHEF BOT ===== -->
+    <button class="chat-fab" id="chatFab" aria-label="Open AI Chef">
+        <span class="chat-fab-icon">🤖</span>
+    </button>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <span class="chat-bot-icon">🤖</span>
+                <div>
+                    <h3>ChefBot AI</h3>
+                    <span class="chat-status">Online</span>
+                </div>
+            </div>
+            <button class="chat-close" id="chatClose">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message message-bot">
+                <div class="message-content">
+                    Hello! I'm ChefBot. Tell me what ingredients you have, and I'll find the perfect recipe for you! 🍳
+                </div>
+                <div class="message-time">Just now</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="I have chicken, rice..." autocomplete="off">
+            <button class="chat-send" id="chatSend">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13" />
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
     <script src="app.js"></script>
 </body>
 

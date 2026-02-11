@@ -892,7 +892,168 @@ document.addEventListener('DOMContentLoaded', () => {
     createParticles();
     initMode(currentMode); // Initialize view
     initScrollAnimations();
+    const bot = new ChefBot();
 });
+
+// ... (existing code) ...
+
+// ===== CHEF BOT AI =====
+class ChefBot {
+    constructor() {
+        this.fab = document.getElementById('chatFab');
+        this.widget = document.getElementById('chatWidget');
+        this.closeBtn = document.getElementById('chatClose');
+        this.input = document.getElementById('chatInput');
+        this.sendBtn = document.getElementById('chatSend');
+        this.messagesContainer = document.getElementById('chatMessages');
+
+        this.isOpen = false;
+        this.initListeners();
+    }
+
+    initListeners() {
+        this.fab.addEventListener('click', () => this.toggleChat());
+        this.closeBtn.addEventListener('click', () => this.toggleChat());
+        this.sendBtn.addEventListener('click', () => this.handleSend());
+        this.input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') this.handleSend();
+        });
+    }
+
+    toggleChat() {
+        this.isOpen = !this.isOpen;
+        this.widget.classList.toggle('active', this.isOpen);
+        if (this.isOpen) {
+            setTimeout(() => this.input.focus(), 300);
+        }
+    }
+
+    handleSend() {
+        const text = this.input.value.trim();
+        if (!text) return;
+
+        this.addMessage(text, 'user');
+        this.input.value = '';
+
+        // Simulate thinking delay
+        this.showTyping();
+        setTimeout(() => {
+            this.removeTyping();
+            this.processInput(text);
+        }, 1000);
+    }
+
+    addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message message-${sender}`;
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'message-content';
+        contentDiv.textContent = text;
+
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'message-time';
+        timeDiv.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        msgDiv.appendChild(contentDiv);
+        msgDiv.appendChild(timeDiv);
+        this.messagesContainer.appendChild(msgDiv);
+        this.scrollToBottom();
+    }
+
+    showTyping() {
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message message-bot typing-indicator';
+        typingDiv.id = 'typingIndicator';
+        typingDiv.innerHTML = `
+            <div class="message-content" style="padding: 12px;">
+                <span style="animation: blink 1.4s infinite .2s">.</span>
+                <span style="animation: blink 1.4s infinite .4s">.</span>
+                <span style="animation: blink 1.4s infinite .6s">.</span>
+            </div>`;
+        this.messagesContainer.appendChild(typingDiv);
+        this.scrollToBottom();
+    }
+
+    removeTyping() {
+        const dragging = document.getElementById('typingIndicator');
+        if (dragging) dragging.remove();
+    }
+
+    scrollToBottom() {
+        this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+    }
+
+    processInput(text) {
+        const lowerText = text.toLowerCase();
+
+        // 1. Check for greetings
+        if (lowerText.match(/^(hi|hello|hey|yo)/)) {
+            this.addMessage("Hello there! 👋 I'm ready to cook. What ingredients do you have?", 'bot');
+            return;
+        }
+
+        // 2. Extract Keywords (Ingredients & Diets)
+        const ingredients = [];
+        const dietFilters = [];
+
+        // Naive extraction based on known data
+        const allIngredients = new Set();
+        currentRecipes.forEach(r => {
+            r.ingredients.forEach(i => {
+                // Split ingredient string into words and add significant ones
+                i.toLowerCase().split(' ').forEach(w => {
+                    if (w.length > 2 && !['cup', 'tsp', 'tbsp', 'can', 'oz', 'lb', 'and', 'the', 'for', 'with'].includes(w)) {
+                        allIngredients.add(w.replace(/[^a-z]/g, ''));
+                    }
+                });
+            });
+        });
+
+        // Common diet terms
+        if (lowerText.includes('vegan')) dietFilters.push('vegan');
+        if (lowerText.includes('vegetarian')) dietFilters.push('vegetarian');
+        if (lowerText.includes('gluten')) dietFilters.push('gluten-free');
+        if (lowerText.includes('spicy')) dietFilters.push('spicy');
+
+        // Check user text against known ingredients
+        allIngredients.forEach(ing => {
+            if (lowerText.includes(ing)) {
+                ingredients.push(ing);
+            }
+        });
+
+        // 3. Find Matches
+        if (ingredients.length === 0 && dietFilters.length === 0) {
+            this.addMessage("I didn't catch any specific ingredients. Try listing things like 'chicken', 'tomato', 'spinach' or ask for 'spicy' food!", 'bot');
+            return;
+        }
+
+        const matches = currentRecipes.filter(r => {
+            // Must have ALL extracted diet filters
+            const meetsDiet = dietFilters.every(d => r.tags.includes(d));
+
+            // Must have AT LEAST ONE matching ingredient (if any ingredients were found)
+            const hasIngredient = ingredients.length === 0 || ingredients.some(ing =>
+                r.ingredients.some(ri => ri.toLowerCase().includes(ing)) ||
+                r.title.toLowerCase().includes(ing)
+            );
+
+            return meetsDiet && hasIngredient;
+        });
+
+        // 4. Respond
+        if (matches.length > 0) {
+            const recipeNames = matches.slice(0, 3).map(r => r.title).join(', ');
+            const suffix = matches.length > 3 ? ` and ${matches.length - 3} more` : '';
+            this.addMessage(`I found ${matches.length} recipes for you! 😋\n\nHow about: ${recipeNames}${suffix}?`, 'bot');
+
+            // Optional: offer to show them (could hook into app logic later)
+        } else {
+            this.addMessage("Hmm, I couldn't find any recipes matching those exact criteria. 😕 Try different ingredients or switch the Veg/Non-Veg mode!", 'bot');
+        }
+    }
+}
 
 // ===== MODE SWITCHING =====
 toggleSwitch.addEventListener('click', () => {
